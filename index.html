@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuantumCalc — Animated Glassmorphic Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- GPU-friendly canvas particle background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="app-root">
+    <div class="parallax-layer parallax-back"></div>
+    <div class="parallax-layer parallax-front"></div>
+
+    <div class="calculator-shell">
+      <div class="calculator" id="calculator-card">
+        <div class="calc-header">
+          <div class="header-left">
+            <div class="status-dot dot-red"></div>
+            <div class="status-dot dot-yellow"></div>
+            <div class="status-dot dot-green"></div>
+          </div>
+          <div class="header-title">
+            <span class="logo-orb"></span>
+            <span>QuantumCalc</span>
+          </div>
+        </div>
+
+        <div class="display-wrapper">
+          <div class="display-glow"></div>
+          <div class="display-glass">
+            <div class="display-history" id="history"></div>
+            <div class="display-main" id="display">0</div>
+          </div>
+        </div>
+
+        <div class="mode-indicators">
+          <span class="pill active">Standard</span>
+          <span class="pill">Sci-Fi Mode</span>
+        </div>
+
+        <div class="buttons-grid" id="keypad">
+          <!-- First row -->
+          <button class="btn btn-util" data-action="clear">AC</button>
+          <button class="btn btn-util" data-action="delete">DEL</button>
+          <button class="btn btn-util" data-action="percent">%</button>
+          <button class="btn btn-op" data-operator="divide">÷</button>
+
+          <!-- Second row -->
+          <button class="btn btn-num" data-digit="7">7</button>
+          <button class="btn btn-num" data-digit="8">8</button>
+          <button class="btn btn-num" data-digit="9">9</button>
+          <button class="btn btn-op" data-operator="multiply">×</button>
+
+          <!-- Third row -->
+          <button class="btn btn-num" data-digit="4">4</button>
+          <button class="btn btn-num" data-digit="5">5</button>
+          <button class="btn btn-num" data-digit="6">6</button>
+          <button class="btn btn-op" data-operator="subtract">−</button>
+
+          <!-- Fourth row -->
+          <button class="btn btn-num" data-digit="1">1</button>
+          <button class="btn btn-num" data-digit="2">2</button>
+          <button class="btn btn-num" data-digit="3">3</button>
+          <button class="btn btn-op" data-operator="add">+</button>
+
+          <!-- Fifth row -->
+          <button class="btn btn-num btn-wide" data-digit="0">0</button>
+          <button class="btn btn-num" data-decimal=".">.</button>
+          <button class="btn btn-equals" data-action="equals">=</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG glow ring -->
+  <svg class="glow-ring" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+    <defs>
+      <radialGradient id="ringGradient" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.9" />
+        <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx="100" cy="100" r="70" stroke="url(#ringGradient)" stroke-width="2" fill="none">
+      <animate attributeName="r" values="60;80;60" dur="12s" repeatCount="indefinite" />
+      <animate attributeName="stroke-width" values="1;3;1" dur="12s" repeatCount="indefinite" />
+    </circle>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>
